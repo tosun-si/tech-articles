@@ -391,7 +391,7 @@ My take: **BigQuery Graph earns its place on path questions of unknown depth**, 
 
 ## Try it yourself
 
-The full source code is available on [GitHub](TODO): the SQL of the four versions, the Dataform project, the benchmark script and the raw results.
+The full source code is available on [GitHub](https://github.com/tosun-si/bigquery-graph-world-cup): the SQL of the four versions, the Dataform project, the benchmark script and the raw results.
 
 ---
 

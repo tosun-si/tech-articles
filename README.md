@@ -8,7 +8,7 @@ My technical articles on AI agents, Google Cloud and data engineering, published
 |---|---|---|
 | [Same prompt, two codebases: our team conventions as Agent Skills](agent-skills-team-conventions/article.md) | [Medium](https://medium.com/@mazlum.tosun/same-prompt-two-codebases-our-team-conventions-as-agent-skills-e1b2a6220ab8) | [pollen-skills-core-cloud-run](https://github.com/tosun-si/pollen-skills-core-cloud-run) |
 | [Investigating a Cloud Run incident across a whole Google Cloud organization, from Antigravity](orbee-cloud-run-incident/article.md) | draft | [orbee](https://github.com/tosun-si/orbee) |
-| [Six Degrees of Mbappé: BigQuery Graph vs SQL vs Dataform, Measured](bigquery-graph-world-cup/article.md) | draft | — |
+| [Six Degrees of Mbappé: BigQuery Graph vs SQL vs Dataform, Measured](bigquery-graph-world-cup/article.md) | draft | [bigquery-graph-world-cup](https://github.com/tosun-si/bigquery-graph-world-cup) |
 | [Talk to your BigQuery data: ADK and Conversational Analytics](talk-to-your-data-conversational-analytics/article.md) | draft | [adk-conversational-analytics](https://github.com/tosun-si/adk-conversational-analytics) |
 | [One glossary for every data agent: Knowledge Catalog and BigQuery](knowledge-catalog-shared-glossary/article.md) | draft | [adk-knowledge-catalog](https://github.com/tosun-si/adk-knowledge-catalog) |
 
