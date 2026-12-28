@@ -19,7 +19,7 @@ It does. Here is how, and where it broke on the way.
 
 ![Architecture](images/architecture.png)
 
-*On the host, `gsk` impersonates the service account and mints its tokens; sbx runs it and refreshes them. In the sandbox, the agent and the Google clients only see a sentinel. The sbx proxy swaps the sentinel for the real token on `bigquery.googleapis.com` and `storage.googleapis.com`; IAM and the Credential Access Boundaries decide the rest.*
+*In the sandbox, the agent and the Google clients only see a sentinel. On the host, the sbx proxy swaps it for a token that `gsk` mints by impersonating the agent's service account; sbx runs `gsk` and refreshes the tokens. In Google Cloud, IAM decides for BigQuery, and Credential Access Boundaries narrow Cloud Storage to a prefix.*
 
 ## 1. Why not just mount the ADC file?
 
