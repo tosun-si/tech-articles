@@ -1,4 +1,4 @@
-# Claude Code in a Docker Sandbox on BigQuery, with no GCP token
+# Claude Code on BigQuery in a Docker Sandbox, without your credentials
 
 *Docker Sandbox Kits, a dedicated service account and Credential Access Boundaries: the agent works on BigQuery and Cloud Storage, and a `bq rm` is refused by IAM.*
 

@@ -1,5 +1,5 @@
 ---
-title: "Claude Code in a Docker Sandbox on BigQuery, with no GCP token"
+title: "Claude Code on BigQuery in a Docker Sandbox, without your credentials"
 published: false
 description: "Run Claude Code in a Docker Sandbox and let it work on BigQuery and Cloud Storage as a dedicated service account, with no real token in the microVM."
 tags: ai, docker, googlecloud, security
