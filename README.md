@@ -11,6 +11,7 @@ My technical articles on AI agents, Google Cloud and data engineering, published
 | [Six Degrees of Mbappé: BigQuery Graph vs SQL vs Dataform, Measured](bigquery-graph-world-cup/article.md) | draft | [bigquery-graph-world-cup](https://github.com/tosun-si/bigquery-graph-world-cup) |
 | [Talk to your BigQuery data: ADK and Conversational Analytics](talk-to-your-data-conversational-analytics/article.md) | draft | [adk-conversational-analytics](https://github.com/tosun-si/adk-conversational-analytics) |
 | [One glossary for every data agent: Knowledge Catalog and BigQuery](knowledge-catalog-shared-glossary/article.md) | draft | [adk-knowledge-catalog](https://github.com/tosun-si/adk-knowledge-catalog) |
+| [Claude Code in a Docker Sandbox on BigQuery, with no GCP token](claude-code-sandbox-bigquery-gcp/article.md) | draft | [gcp-sandbox-kits](https://github.com/tosun-si/gcp-sandbox-kits) |
 
 Published before this repository existed: [Pin your coding agent's skills to a commit](https://medium.com/@mazlum.tosun/pin-your-coding-agents-skills-to-a-commit-adk-agents-cli-antigravity-and-pollen-fd3aa066125f).
 
