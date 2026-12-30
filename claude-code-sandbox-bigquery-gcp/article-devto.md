@@ -53,7 +53,13 @@ So the design came down to one question: what command does sbx run? I first plan
 
 ## 3. gsk: the token helper on the host
 
-`gsk` is a small Python CLI. A profile is a service account, plus optionally the Cloud Storage prefixes its token is limited to:
+`gsk` is a small Python CLI, published on PyPI. Install it as a tool, on the host:
+
+```bash
+uv tool install gcp-sandbox-kits
+```
+
+A profile is a service account, plus optionally the Cloud Storage prefixes its token is limited to:
 
 ```bash
 gsk profile add dev --sa sandbox-agent@<project>.iam.gserviceaccount.com \
@@ -100,8 +106,8 @@ For BigQuery, the limit is IAM on the service account: `dataViewer` on a read-on
 Sandbox Kits v3 are OCI artifacts: a YAML descriptor plus optional files, built with BuildKit. Two mixins compose on top of an agent:
 
 ```bash
-sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.1.0 \
-  --kit docker.io/groupbees/sbx-kit-bigquery:0.1.0 --kit-arg project=<project> .
+sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.2.0 \
+  --kit docker.io/groupbees/sbx-kit-bigquery:0.2.0 --kit-arg project=<project> .
 ```
 
 The hard part of `gcp-auth` is that Google clients don't read a token from the same place:
