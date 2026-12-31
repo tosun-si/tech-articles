@@ -79,6 +79,8 @@ error: the profile directory <scratch>/gsk-config is inside the workspace <scrat
 
 I hit that one myself during the tests, which is a good sign.
 
+When something doesn't work, `gsk doctor` checks the whole chain in one command: the `gsk` path sbx runs, the sbx version, the allowed kit sources, the two secrets, the ADC on the host and the token of each profile. On my laptop, its first run told me I had no profile at all: my secrets still came from the spike.
+
 ## 4. Two tokens, because BigQuery rejects downscoped ones
 
 The plan was simple: one token, downscoped with Credential Access Boundaries (CAB), for everything. CAB lets you mint a token that has fewer rights than its service account, for example only `objectViewer` on `gs://<bucket>/data/`.
@@ -97,8 +99,8 @@ For BigQuery, the limit is IAM on the service account: `dataViewer` on a read-on
 Sandbox Kits v3 are OCI artifacts: a YAML descriptor plus optional files, built with BuildKit. Two mixins compose on top of an agent:
 
 ```bash
-sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.2.0 \
-  --kit docker.io/groupbees/sbx-kit-bigquery:0.2.0 --kit-arg project=<project> .
+sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.4.0 \
+  --kit docker.io/groupbees/sbx-kit-bigquery:0.4.0 --kit-arg project=<project> .
 ```
 
 The hard part of `gcp-auth` is that Google clients don't read a token from the same place:
@@ -166,6 +168,19 @@ $ grep -rl ya29 $HOME /tmp | wc -l
 ```
 
 No real token in the environment or the files of the sandbox. The jobs show up in BigQuery as the service account, not as me.
+
+That proves what the agent can't do from the inside. For the other side, `gsk audit` reads the Cloud Audit Logs of the service account: everything it did, and what Google Cloud refused. Here on the spike resources, trimmed:
+
+```text
+$ gsk audit spike --since 30d
+gsk-spike@<project>.iam.gserviceaccount.com on <project>, 2026-12-01 14:51 → 2026-12-31 14:51 UTC: 40 calls, 20 refused
+2026-12-28 00:44:38  ok x2       bigquery  google.cloud.bigquery.v2.JobService.InsertJob  projects/<project>/jobs/<job-id>
+2026-12-28 00:44:42  denied      bigquery  google.cloud.bigquery.v2.TableService.DeleteTable  projects/<project>/datasets/<dataset>_ro/tables/t
+2026-12-28 00:44:46  ok          storage   storage.objects.get  projects/_/buckets/<bucket>/objects/allowed/hello.txt
+2026-12-28 00:44:47  denied x2   storage   storage.objects.get  projects/_/buckets/<bucket>/objects/denied/hello.txt
+```
+
+Every refusal of the run above is there, recorded by Google Cloud, not reported by the agent. BigQuery writes these Data Access logs by default; Cloud Storage only when they are turned on for the project (the Terraform example has a switch for it, off by default).
 
 ## 8. What broke on the way
 
