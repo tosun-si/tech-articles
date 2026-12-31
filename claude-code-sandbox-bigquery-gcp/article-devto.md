@@ -88,6 +88,8 @@ error: the profile directory <scratch>/gsk-config is inside the workspace <scrat
 
 I hit that one myself during the tests, which is a good sign.
 
+When something doesn't work, `gsk doctor` checks the whole chain in one command: the `gsk` path sbx runs, the sbx version, the allowed kit sources, the two secrets, the ADC on the host and the token of each profile. On my laptop, its first run told me I had no profile at all: my secrets still came from the spike.
+
 ## 4. Two tokens, because BigQuery rejects downscoped ones
 
 The plan was simple: one token, downscoped with Credential Access Boundaries (CAB), for everything. CAB lets you mint a token that has fewer rights than its service account, for example only `objectViewer` on `gs://<bucket>/data/`.
@@ -106,8 +108,8 @@ For BigQuery, the limit is IAM on the service account: `dataViewer` on a read-on
 Sandbox Kits v3 are OCI artifacts: a YAML descriptor plus optional files, built with BuildKit. Two mixins compose on top of an agent:
 
 ```bash
-sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.2.0 \
-  --kit docker.io/groupbees/sbx-kit-bigquery:0.2.0 --kit-arg project=<project> .
+sbx run claude --kit docker.io/groupbees/sbx-kit-gcp-auth:0.3.0 \
+  --kit docker.io/groupbees/sbx-kit-bigquery:0.3.0 --kit-arg project=<project> .
 ```
 
 The hard part of `gcp-auth` is that Google clients don't read a token from the same place:
